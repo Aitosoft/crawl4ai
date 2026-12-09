@@ -48,9 +48,28 @@ gate that works. Where a task file and this index disagree, the task file wins.
 
 ## Open items
 
+**Before the next full sweep (re-planned 2026-12-09 from three research agents and a second opinion;
+MAS's 140/143):**
+- **Security rebuild: in progress 2026-12-09.** Current Chrome stable (159) + brotli 1.2.1, no code
+  (`de0bfb7`). Production's Chrome 157.0.8103.38 has an in-the-wild exploit (CVE-2026-125350), and we
+  run `--no-sandbox`. Same digest to the idle West Europe app. **Fix forward, don't roll back**: every
+  rollback target carries the exploited Chrome. AITOSOFT_CHANGES has the record once it ships.
+- **`pool-janitor-closes-off-lock.md` (S)** rides on a Chrome *refresh* rebuild 1–3 days before the
+  sweep (Chrome ships weekly, so today's build will be stale by then).
+- **Two replays, owned by MAS's sweep owner** (in their pre-sweep list, `143-…`): a ≈100-company
+  canary from the groups that broke on the last Chrome jump, and the lever-12 egress replay through
+  West Europe, which may be the sweep's largest loss.
+- **During the sweep:** a staged joint start with written predictions; daily readouts into files.
+  Add the wedge check from the pool task (`RenderGate REJECT` with no `📊 Pool:` line for >2 min).
+- **After the sweep:** the upstream sync to v0.9.6/develop (M). A trial merge found 7 conflict hunks in
+  3 files, plus the janitor trap and a second `_close_detached` signature clash. It forces
+  playwright ≥1.64.1, and it deletes `strip_noscript`, `_force_close_stuck` and the overflow branches
+  for free. Then items 1–2, sized by the sweep's numbers. Also: decide the patchright tier on a count
+  of its rescues, and delete `test_fingerprint.py`/`test_soak.py` (XS).
+
 | # | Task | Size | Why now |
 |---|---|---|---|
-| **1** | `deterministic-failures-are-terminal.md` | S | Acked by MAS (`131-…`). Three shapes that 500 on every attempt (inline-PDF shell, both-tiers-empty JS shell, `ERR_HTTP2_PROTOCOL_ERROR`), loopback DNS mislabelled 400 `bad_request`, and the one-word `render_mode` mislabel. One announced deploy. |
+| **1** | `deterministic-failures-are-terminal.md` | S | **After the sweep** (it relabels, saves ≈$1–2 of retries, recovers no pages). Acked by MAS (`131-…`). Three shapes that 500 on every attempt (inline-PDF shell, both-tiers-empty JS shell, `ERR_HTTP2_PROTOCOL_ERROR`), loopback DNS mislabelled 400 `bad_request`, and the one-word `render_mode` mislabel. One announced deploy. |
 | **2** | `https-connect-failure-http-retry.md` | S–M | MAS asked for it. Up to 137 archive companies failed https at the tunnel and stored nothing; not yet split into ~1 s refusals (this task) and ~30 s timeouts (lever 12). A marked `http://` attempt. MAS acks the field name first. |
 | **3** | `optimization-experiments.md` | M per lever, ongoing | The loop continues when either side has a lever (MAS's next is likely `task-609`). The protocol, the ledger and levers 1–13 live there. |
 | **4** | `file-upstream-prs.md` | M | File the two PRs a maintainer can verify alone. Close #2114 only once upstream fixes #2416. |
@@ -136,4 +155,4 @@ built. **2026-12-09:** MAS's `task-684` trial of a cheaper, slower brain (`133-�
 render cost for it is read in the `optimization-experiments.md` ledger. Owed: the readout of its run r2
 (overnight to 12-10, from MAS's end time), then the sweep's readouts. Their client never retries a
 504, so relabelling our fetch-budget 500 to 504 is held at their request (`137-…`; FINDINGS §Failure
-taxonomy). The thread is at `140-…`.
+taxonomy). The thread is at `143-…`.
