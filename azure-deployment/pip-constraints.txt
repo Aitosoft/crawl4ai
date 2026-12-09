@@ -38,7 +38,9 @@ annotated-doc==0.0.5
 annotated-types==0.8.0
 attrs==26.1.0
 beautifulsoup4==4.15.0
-brotli==1.2.0
+# 2026-12-09: 1.2.0 -> 1.2.1 for CVE-2026-111497 (OOB write in the decoder); static mode's
+# httpx client decodes `br` from third-party origins. Upstream's floor is >=1.2.1 (8888486).
+brotli==1.2.1
 certifi==2026.7.22
 cffi==2.1.1
 chardet==7.6.0

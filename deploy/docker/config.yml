@@ -275,7 +275,7 @@ crawler:
       channel: chrome                      # Kept for symmetry — BrowserConfig stores both
       viewport_width: 1920                 # Realistic desktop (default 1080 is unusually narrow)
       viewport_height: 1080                # Realistic desktop (default 600 is unusually short)
-      user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"  # Windows to match playwright-stealth's navigator.platform=Win32 override; version tracks current stable Chrome — bump on rebuild
+      user_agent: "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/138.0.0.0 Safari/537.36"  # Windows to match playwright-stealth's navigator.platform=Win32 override. MAS sends its own persona UA on every /crawl, so this reaches only static mode and default-config requests; change its version together with MAS's persona, not on every rebuild
     extra_args:
       # - "--single-process"
       # SECURITY: --no-sandbox disables the Chromium renderer sandbox (a renderer
