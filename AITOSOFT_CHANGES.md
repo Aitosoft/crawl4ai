@@ -16,6 +16,39 @@ What changed in this fork, when, why, and what it cost or proved. Newest first.
 
 ---
 
+## 2026-12-09: security rebuild, Chrome 157 → 159 and brotli 1.2.1 (`0.9.5-chrome-current`)
+
+**What changed:** no code. The image build took current Google Chrome stable, 159.0.8154.58, and
+`pip-constraints.txt` moved brotli 1.2.0 → 1.2.1 (`de0bfb7`). playwright 1.62.0 and patchright
+1.61.2 are unchanged and drive Chrome 159. Deployed by digest `sha256:9ef8c8d6…3d638f`:
+`crawl4ai-service-se--0000009` at 14:49Z, and West Europe `crawl4ai-service--0000045` at 14:52Z.
+Additive for MAS: announced in `145-…`, not acked first.
+
+**Why:** production ran Chrome 157.0.8103.38. Google's 157.0.8103.50 note (2026-11-09) says an
+exploit for CVE-2026-125350 exists in the wild, and we launch with `--no-sandbox`. brotli 1.2.1 fixes
+CVE-2026-111497 (an out-of-bounds write in the decoder), which static mode's httpx client reaches
+on third-party `br` bodies. Every older digest carries the exploited Chrome, so fix forward and
+don't roll back; a regression gets a new build.
+
+**Evidence:**
+- Suite in the image (`az acr run` on the digest): 331 passed, 1 failed (`pdf-inline`, known), 5
+  skipped. That is the 11-04 gate's count. Both real-Chrome http controls ran green.
+- Smoke green on both apps. While doing it, I found that `post-deploy-smoke.sh` sourced `.env` over
+  the caller's URL, so a "West Europe" run had smoked Sweden Central. Fixed: an exported
+  `CRAWL4AI_API_URL` now wins, and `APP=` names the app for the revision table.
+- **Byte-compare:** solwers.com's management page gives identical markdown (md5 `4b484e54…`, 54,504
+  chars) from production on Chrome 157 at 14:36Z and on Chrome 159 at 14:55Z.
+- **Tier 1 3/4: site drift.** `jpond.fi/yhteystiedot/` used to redirect to `/yhteydenotto/` (200,
+  7,819 chars on 11-04). The redirect is gone, and the origin now serves its own WordPress 404,
+  which we rendered (`status_code` 404, `failure_class` none, 5,053 chars). Tier 1's jpond URL needs
+  repointing.
+- First /health after the cutover took 41 s and woke the *old* revision. This is the AZURE_OPERATIONS
+  §2.4 trap again; the smoke itself then confirmed `--0000009` served every request.
+- Cold start on West Europe's first /health after the deploy exceeded 120 s (fresh image pull into
+  that region). The second answered in 0.1 s.
+- Watch: MAS's r2 (12-10 ≈00:00Z) is the first run on Chrome 159; MAS reports any `ERR_` code r1
+  didn't show.
+
 ## 2026-11-04: the URL MAS asks for is the URL we fetch: `HttpsUpgrades` off (`0.9.5-http-as-asked`)
 
 **What changed:** `HttpsUpgrades` joins the last `--disable-features` switch in `config.yml`.

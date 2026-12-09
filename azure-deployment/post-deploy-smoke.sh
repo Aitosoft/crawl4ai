@@ -1,15 +1,17 @@
 #!/usr/bin/env bash
 # Aitosoft: post-deploy smoke and SSRF negatives (TESTING.md §Quality gates) against
-# $CRAWL4AI_API_URL with $CRAWL4AI_API_TOKEN (both from .env). No third party is contacted: raw://,
-# a made-up domain, and two addresses that must be refused.
+# $CRAWL4AI_API_URL with $CRAWL4AI_API_TOKEN (both from .env; an exported CRAWL4AI_API_URL wins, and
+# APP names the app for the revision table, e.g. APP=crawl4ai-service for West Europe).
+# No third party is contacted: raw://, a made-up domain, and two addresses that must be refused.
 # Trap (AZURE_OPERATIONS.md §2.4): `revision list` can show the new revision at 100 % before routing
 # has switched; a request sent then can hang on the old revision. Before running this, confirm the
 # switch the way §2.4 says: the old revision has no replicas left and a single `/health` answers in
 # under a second. The system log's "Setting traffic weight" line is not always written.
 set -uo pipefail
 cd "$(dirname "${BASH_SOURCE[0]}")/.."
+CALLER_URL="${CRAWL4AI_API_URL:-}"  # .env would overwrite it; an exported URL wins (the West Europe app)
 set -a; . ./.env; set +a
-U="$CRAWL4AI_API_URL"; A="Authorization: Bearer $CRAWL4AI_API_TOKEN"; J='Content-Type: application/json'
+U="${CALLER_URL:-$CRAWL4AI_API_URL}"; A="Authorization: Bearer $CRAWL4AI_API_TOKEN"; J='Content-Type: application/json'
 APP="${APP:-crawl4ai-service-se}"
 echo "== target $U"
 echo "== revisions (new one must hold 100 % before crawling)"

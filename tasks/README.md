@@ -18,12 +18,13 @@ gate that works. Where a task file and this index disagree, the task file wins.
   upstream"). Leave the autoscaler as it is: over days it drains through MAS's pauses, where a fixed
   fleet would bill. Expect ≈$110–160 of render per 27,000 companies at a dense shape, up to ≈3× if
   MAS runs a trickle (`139-…`; AZURE_OPERATIONS §4.5).
-- **Production is `0.9.5-http-as-asked` on `crawl4ai-service-se` (Sweden Central)**, by digest,
-  Google Chrome 157. It's v0.9.5 plus one Chrome `--disable-features` switch carrying two features
-  (`HttpsUpgrades`, `HttpsFirstBalancedModeAutoEnable`), from 2026-11-04 (AITOSOFT_CHANGES, the two
-  top entries; it must stay the *last* such switch, FINDINGS). Query the live state with `az` (AZURE_OPERATIONS §0). **`main` ==
+- **Production is `0.9.5-chrome-current` on `crawl4ai-service-se` (Sweden Central)**, by digest,
+  Google Chrome 159, since 2026-12-09 (a security rebuild, no code). It's v0.9.5 plus one Chrome
+  `--disable-features` switch carrying two features (`HttpsUpgrades`,
+  `HttpsFirstBalancedModeAutoEnable`), from 2026-11-04 (AITOSOFT_CHANGES; it must stay the *last*
+  such switch, FINDINGS). Query the live state with `az` (AZURE_OPERATIONS §0). **`main` ==
   production + docs.** Verify it.
-- **The West Europe app (`crawl4ai-service`) is kept**, idle at zero, as a second egress: some hosts
+- **The West Europe app (`crawl4ai-service`) is kept**, idle at zero, on the same digest since 12-09, as a second egress: some hosts
   drop our Sweden Central addresses and accept West Europe's (decision below). MAS holds its
   deletion, which was planned for 11-11.
 - **From ≈2026-11-08, MAS's production traffic arrives unannounced** (`131-from-us-…`): campaign runs
@@ -50,10 +51,10 @@ gate that works. Where a task file and this index disagree, the task file wins.
 
 **Before the next full sweep (re-planned 2026-12-09 from three research agents and a second opinion;
 MAS's 140/143):**
-- **Security rebuild: in progress 2026-12-09.** Current Chrome stable (159) + brotli 1.2.1, no code
-  (`de0bfb7`). Production's Chrome 157.0.8103.38 has an in-the-wild exploit (CVE-2026-125350), and we
-  run `--no-sandbox`. Same digest to the idle West Europe app. **Fix forward, don't roll back**: every
-  rollback target carries the exploited Chrome. AITOSOFT_CHANGES has the record once it ships.
+- **Security rebuild: done 2026-12-09** (`0.9.5-chrome-current`, AITOSOFT_CHANGES). Chrome 159 +
+  brotli 1.2.1 on both apps, same digest. **Fix forward, don't roll back**: every older digest carries
+  the exploited Chrome 157. Watch r2 (12-10) for new `ERR_` codes. Tier 1's jpond.fi URL now 404s
+  (site drift, redirect removed): repoint it to `/yhteydenotto/` in `test_regression.py` (XS).
 - **`pool-janitor-closes-off-lock.md` (S)** rides on a Chrome *refresh* rebuild 1–3 days before the
   sweep (Chrome ships weekly, so today's build will be stale by then).
 - **Two replays, owned by MAS's sweep owner** (in their pre-sweep list, `143-…`): a ≈100-company
@@ -155,4 +156,5 @@ built. **2026-12-09:** MAS's `task-684` trial of a cheaper, slower brain (`133-�
 render cost for it is read in the `optimization-experiments.md` ledger. Owed: the readout of its run r2
 (overnight to 12-10, from MAS's end time), then the sweep's readouts. Their client never retries a
 504, so relabelling our fetch-budget 500 to 504 is held at their request (`137-…`; FINDINGS §Failure
-taxonomy). The thread is at `143-…`.
+taxonomy). r3 read (`144-…` to `146-…`): dense, 0.76 ¢ per company; its 31 gate 429s cost no
+page. The thread is at `146-…`.
