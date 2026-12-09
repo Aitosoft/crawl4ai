@@ -39,7 +39,9 @@ gate that works. Where a task file and this index disagree, the task file wins.
     lengthened by mistake), against 0.43–0.64 ¢ when the scaler chose.
   - Identical windows differ by ~±10 %.
   - The windows found two Chrome regressions no offline suite could see; both are fixed.
-- **What the August sweep says about priorities.** 186,178 requests over 175 h. Of MAS's 60,874
+- **What the August sweep says about priorities.** 186,178 requests over 175 h. The loss counts come
+  from MAS's 53.4 h window inside it (08-14 16:28 → 08-16 21:52, ≈62,000 requests; `48-from-us-…`),
+  not the whole sweep; scale by ≈4.4 for a 270,000-request sweep. Of MAS's 60,874
   capture attempts, 86.1 % were stored and **95 % of failures were the origin's**. Our share, in
   captures lost: 500s 156 (152 of the 163 URLs failed on every attempt, so deterministic: item 1),
   429s 29, `render_defect` 27, `unrenderable_content` 4. Size any new defect against those numbers.

@@ -996,17 +996,24 @@ az monitor diagnostic-settings list --resource \
 az containerapp env show -n "$ACA_ENV" -g aitosoft-prod --query properties.appLogsConfiguration -o json
 ```
 
-**Log Analytics retention is 30 days** (`PerGB2018`, no daily cap):
+**Log Analytics retention: 90 days on the three ContainerApp tables since 2026-12-09**, 30 days
+on the rest of the workspace (`PerGB2018`, no daily cap). Raised ahead of the next full sweep so
+its logs outlive the analysis. Price: $0.13/GB-month past the free 31 days. The workspace ingests
+≈1 GB/month of console logs, mostly MAS's edge app, so this is well under $1/month. The tables
+are shared with MAS's apps, so their logs keep 90 days too. A table setting overrides the
+workspace's, so read it per table:
 
 ```bash
-az monitor log-analytics workspace list -g aitosoft-prod --query "[].{sku:sku.name, retention:retentionInDays, cap:workspaceCapping.dailyQuotaGb}" -o table
+for t in ContainerAppConsoleLogs_CL ContainerAppSystemLogs_CL ContainerAppHTTPLogs; do
+  az monitor log-analytics workspace table show -g aitosoft-prod --workspace-name workspace-aitosoftprodnCsc \
+    -n $t --query "{t:name, ret:retentionInDays}" -o tsv; done
 ```
 
 The August sweep's per-request logs are gone. The only surviving per-request
 record of it is MAS's data dump in gitignored `tmp/mas-repo-messages/49-data/`
 (61,937 timing rows, 5,511 retry rows, hourly aggregates, per-host 500 tables,
 terminal outcomes). **After each sweep, archive the aggregates you will want
-while the window is open** — or raise retention, which nobody has priced.
+while the window is open**. 90 days buys time for that; it does not replace it.
 
 **Azure Monitor platform metrics are retained 93 days, but the metrics API
 silently truncates any window longer than ~30 days** to its last ~30 days, with no
@@ -1195,10 +1202,12 @@ the first is its trigger-6 opening, the second the whole run.
   pathological", this column answers what no counter does.
 - **A 429 rate is not a threshold** (§3.8).
 
-**Size the harm before opening an investigation.** MAS's terminal accounting for
-the sweep counts pages we cost them, which is the unit that matters:
+**Size the harm before opening an investigation.** MAS's terminal accounting
+counts pages we cost them, which is the unit that matters. It covers MAS's 53.4 h window
+(2026-08-14 16:28 → 08-16 21:52, ≈62,000 requests, `tmp/mas-repo-messages/48-from-us-…`), not
+the whole sweep in the table above, so scale by ≈4.4 for a 270,000-request sweep:
 
-| attributed to us | captures lost (of 60,874 attempts) |
+| attributed to us (53.4 h window) | captures lost (of 60,874 attempts) |
 |---|---:|
 | our 500s (`render_error`) | 156 |
 | our 429s (`capacity`) | 29 |

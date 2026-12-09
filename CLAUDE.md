@@ -123,7 +123,8 @@ Each line points at the entry that explains it. `FINDINGS.md` holds the code-lev
   `-R Aitosoft/crawl4ai` or `-R unclecode/crawl4ai` every time.
 - **Azure's instruments lie quietly:** Cost Management returns nothing on this Sponsored
   subscription (not "no cost"); the metrics API truncates windows over ~30 days without error; Log
-  Analytics keeps 30 days; KQL `contains` is term-based (use `indexof`). → AZURE_OPERATIONS §4, §5
+  Analytics keeps 90 days for the ContainerApp tables (30 before 2026-12-09); KQL `contains` is
+  term-based (use `indexof`). → AZURE_OPERATIONS §4, §5
 - **A replica count is not load, and a 429 is not a capacity signal** until split by
   `capacity_gate`. → AZURE_OPERATIONS §3.8, §3.9
 - **Patch the layer below the one you test; a control that shares the suspected cause is not a

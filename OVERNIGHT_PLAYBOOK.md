@@ -197,8 +197,8 @@ When Tero confirms all rows are processed:
    and follow-ups that belong elsewhere (e.g. MAS-side fixes).
 2. **Archive the aggregates you will want later into that log** — wire status
    counts, 429s by `capacity_gate`, restarts, failures by class, replica-hours from
-   the `Replicas` metric (§4.4). Log Analytics keeps 30 days and the August sweep's
-   logs are already gone (§5.1).
+   the `Replicas` metric (§4.4). Log Analytics keeps 90 days for the ContainerApp tables (30
+   before 2026-12-09, which is why the August sweep's logs are gone; §5.1).
 3. If the fleet was pinned, undo it the matching way: after `batch-scale.sh up`, run `down`; after
    `batch-scale.sh fix N`, run `release` (`down` would leave max at N). Normally nothing to unwind.
 4. Stop scheduling wakeups. If a straggler tick fires after the stop, acknowledge
