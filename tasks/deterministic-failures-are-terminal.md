@@ -32,6 +32,21 @@ It's one word in a field MAS parses. Find it by name, because line numbers drift
 static-mode failures logging no `failure_class`, isn't worth building: static mode ran 0 times in
 186,178 requests.
 
+**Considered 2026-12-09 and dropped: relabelling our fetch-budget timeout from `render_error` (500) to
+`render_timeout` (504).** When `arun`'s 100 s budget expires, we raise "Crawl attempt exceeded the
+100000 ms fetch budget (…)" (our message, `9343ad4`, in `async_webcrawler.py`). `_TIMEOUT_RE` in
+`aitosoft_failure_class.py` doesn't match that phrase, so the result falls to `render_error`. It
+looked like a label fix. **It isn't, because MAS's client treats the two statuses differently**
+(`137-from-us-…`; FINDINGS §Failure taxonomy). It retries a 500 and never retries a 504, and two
+504s in a row on one host pivot that host to static mode. Seen twice, both on ruukki.com during
+MAS's task-684 run r1b on 2026-12-09: `/about-ruukki/company/company` at 12:52:59Z, where an 80 s
+`Page.goto` timeout used up the budget before the Patchright retry, and
+`/building-envelopes/products/facade-claddings` at 12:57Z. MAS's retry of the first succeeded in
+39.8 s. As a 504 it would have been lost, and the second 504 would have sent ruukki.com to static
+mode. So the 500 is the useful answer today, and MAS asked us to hold any change until the owner
+of their client agrees. Don't build it as part of this task.
+
+
 ## Design points
 
 - **The PDF shell.** The trigger has to be the *shape*, not "minimal text". The inference branch

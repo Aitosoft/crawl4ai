@@ -16,7 +16,9 @@ gate that works. Where a task file and this index disagree, the task file wins.
   drop our Sweden Central addresses and accept West Europe's (decision below). MAS holds its
   deletion, which was planned for 11-11.
 - **From ≈2026-11-08, MAS's production traffic arrives unannounced** (`131-from-us-…`): campaign runs
-  from their edge at 1–5 in flight, at any hour. Deploys and fleet changes now have live-traffic
+  from their edge at 1–5 in flight, at any hour. **Measured 2026-12-09, it has been light:** 437 /crawl
+  on four days in the 30 before 12-09, from `ContainerAppHTTPLogs`. A morning trickle of 84 requests
+  cost 0.33 ¢ each, ≈6× a burst (AZURE_OPERATIONS §4.5). Deploys and fleet changes now have live-traffic
   gates. The procedure lives in AZURE_OPERATIONS §2.1. Scale-in kills in-flight renders again
   outside windows (`optimization-experiments.md` lever 3).
 - **Optimisation series 1 with MAS closed on 2026-11-04** after five windows on real prospects
@@ -117,4 +119,8 @@ are filed in gitignored `tmp/mas-repo-messages/`; cite filenames, never integers
 name changes with its title, so find it with `ListAgents`, or reply to the latest message's `from`.
 MAS's `task-608` closed after window 5 (`129-…` to `132-…`), with our open items in its follow-ups.
 Owed to MAS: items 1 and 2 deployed, announced; the http retry's field name proposed before it's
-built. The thread is at `132-…` (2026-11-04).
+built. **2026-12-09:** MAS's `task-684` trial of a cheaper, slower brain (`133-…` to `136-…`). Our
+render cost for it is read in the `optimization-experiments.md` ledger. Owed: the readout of its run r2
+(overnight to 12-10, from MAS's end time). Their client never retries a 504, so relabelling our
+fetch-budget 500 to 504 is held at their request (`137-…`; FINDINGS §Failure taxonomy). The thread
+is at `138-…`.

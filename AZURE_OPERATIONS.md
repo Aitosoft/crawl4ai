@@ -960,6 +960,17 @@ requests per company.
     request, and report the window and its tail separately.
   MAS's model cost was 0.52–0.77 ¢ per company across these runs, and their all-in ~2.3–2.6 ¢ (web
   search the largest line). So our render is roughly a fifth of a company's total cost. Readouts: `tmp/research/run-i-readout-2026-11-04.md` (gitignored), `tmp/mas-repo-messages/80-to-mas-…`.
+- **2026-12-09: a trickle pays for the minutes, not the pages.** A replica bills 0.504 ¢ a minute
+  whether it renders or waits. Nothing drops below one replica while requests keep arriving within
+  300 s, and a burst can hold 2 replicas through a one-company trickle. At 2 replicas the
+  self-referential metric (§3.2) idles at ≈10.4 of the trigger's 12, so each 4–5-page fan-out
+  restarts the scale-down window; that is the model's reading, not a measurement. Measured on MAS's task-684 trial (`tasks/optimization-experiments.md`,
+  ledger row 2026-12-09): 0.054 ¢ per capture at 3 companies in flight; 0.186 ¢ at 1 in flight,
+  with 2 replicas held for 45 min at ≈17 % slot use; and 0.33 ¢ for MAS's own campaign that morning
+  (84 requests on 1 replica, three cold starts). **So a slower brain raises our cost only by
+  lowering requests per minute.** Companies in flight is the lever: double them for a brain twice as
+  slow, and the request rate, the fleet and ¢ per company stay put. Price a trickle by its
+  wall-clock: 1–2 replicas × $0.30/h.
 - **Cheaper architecture, priced and rejected:** ACA capped at 4 (~$29/day) matches
   6 PAYG D4as_v5 VMs (~$30/day) with no migration and keeps scale-to-zero, which
   matters because a sweep is ~17 % of the calendar. Azure Functions cannot run

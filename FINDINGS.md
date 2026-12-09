@@ -481,6 +481,17 @@ because MAS's retry decision keys on the wire status alone; `failure_class` is r
 but not read (`tmp/mas-repo-messages/09-from-us-taxonomy-answer-and-zero-traffic.md`, 2026-07-31).
 `tasks/done/origin-vs-crawler-failure-classification.md`.
 
+**What MAS's client does with each status (their `src/lib/crawl4ai-client.ts`, task-182; stated in
+`tmp/mas-repo-messages/137-from-us-…`, 2026-12-09).** 500, 502 and 503 are retried up to 3 times, at
+1, 2 and 4 s. **A 504 is never retried.** It counts against the host, and after 2 consecutive
+504s on one host, every later full-mode request to that host in the same process goes out with
+`render_mode: static`. So moving anything between 500 and 504 changes MAS's behaviour, not just a
+label, and needs their client owner's agreement. Open question, not a task: a slow origin's
+`Page.goto: Timeout N ms exceeded` already maps to 504 through `_TIMEOUT_RE`. On 2026-12-09 a
+ruukki.com page timed out at 80 s and then rendered in 39.8 s when MAS retried a 500. How many
+pages a 504 costs MAS is countable only from their side: 504s whose URL rendered later. Size it
+before touching the mapping.
+
 **One class means one wire status, decided in one place: `http_status_for()`.** Both render modes
 go through `server._crawl_response`, and `api.py`'s exception path calls the same function. The axis
 is **permanence, not ownership**: `NON_RETRYABLE_CLASSES` = the origin classes + `render_defect`,
