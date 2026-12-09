@@ -1,12 +1,22 @@
 # Open tasks, in the order to do them
 
-**Updated 2026-11-04 (evening).** Each task file carries the concern, the evidence and the design
+**Updated 2026-12-09.** Each task file carries the concern, the evidence and the design
 space, and deliberately no checklist. You're expected to challenge it and record what you found
 wrong in the file itself; that has happened on nine consecutive task files, and it is the quality
 gate that works. Where a task file and this index disagree, the task file wins.
 
 ## State of the world
 
+- **2026-12-09: a full sweep of MAS's ~27,000 companies is likely within days**, while a capable
+  model is free on OpenRouter (until ≈12-15; MAS's task-684 is the trial, `133-…` to `139-…`). The
+  database hadn't been swept in over 90 days, which is why campaigns scraped company by company.
+  **Production is frozen until the sweep ends.** No deploy, because a rebuild changes Chrome (FINDINGS
+  "Google Chrome is a second upstream"). The autoscaler stays as it is, because over days it drains
+  through MAS's pauses where a fixed fleet would bill. Read the sweep by day and at the end
+  (AZURE_OPERATIONS §4.5). **Its numbers decide items 1–2, the egress question and 2027 sizing.**
+  The direction is a 90-day refresh of every company, perhaps ~100,000 with other Nordic countries.
+  Expect ≈$110–160 of render for 27,000 companies at a dense shape, up to ≈3× if MAS is throttled
+  into a trickle (`139-…`).
 - **Production is `0.9.5-http-as-asked` on `crawl4ai-service-se` (Sweden Central)**, by digest,
   Google Chrome 157. It's v0.9.5 plus one Chrome `--disable-features` switch carrying two features
   (`HttpsUpgrades`, `HttpsFirstBalancedModeAutoEnable`), from 2026-11-04 (AITOSOFT_CHANGES, the two
@@ -121,6 +131,6 @@ MAS's `task-608` closed after window 5 (`129-…` to `132-…`), with our open i
 Owed to MAS: items 1 and 2 deployed, announced; the http retry's field name proposed before it's
 built. **2026-12-09:** MAS's `task-684` trial of a cheaper, slower brain (`133-…` to `136-…`). Our
 render cost for it is read in the `optimization-experiments.md` ledger. Owed: the readout of its run r2
-(overnight to 12-10, from MAS's end time). Their client never retries a 504, so relabelling our
-fetch-budget 500 to 504 is held at their request (`137-…`; FINDINGS §Failure taxonomy). The thread
-is at `138-…`.
+(overnight to 12-10, from MAS's end time), then the sweep's readouts. Their client never retries a
+504, so relabelling our fetch-budget 500 to 504 is held at their request (`137-…`; FINDINGS §Failure
+taxonomy). The thread is at `139-…`.
