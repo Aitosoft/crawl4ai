@@ -7,16 +7,17 @@ gate that works. Where a task file and this index disagree, the task file wins.
 
 ## State of the world
 
-- **2026-12-09: a full sweep of MAS's ~27,000 companies is likely within days**, while a capable
-  model is free on OpenRouter (until ≈12-15; MAS's task-684 is the trial, `133-…` to `139-…`). The
-  database hadn't been swept in over 90 days, which is why campaigns scraped company by company.
-  **Production is frozen until the sweep ends.** No deploy, because a rebuild changes Chrome (FINDINGS
-  "Google Chrome is a second upstream"). The autoscaler stays as it is, because over days it drains
-  through MAS's pauses where a fixed fleet would bill. Read the sweep by day and at the end
-  (AZURE_OPERATIONS §4.5). **Its numbers decide items 1–2, the egress question and 2027 sizing.**
-  The direction is a 90-day refresh of every company, perhaps ~100,000 with other Nordic countries.
-  Expect ≈$110–160 of render for 27,000 companies at a dense shape, up to ≈3× if MAS is throttled
-  into a trickle (`139-…`).
+- **The next full sweep of MAS's ~27,000 companies is unscheduled** (2026-12-09). The database hasn't
+  been swept in over 90 days, which is why campaigns scrape company by company, and the direction is a
+  90-day refresh of every company, perhaps ~100,000 with other Nordic countries. A sweep on this
+  week's free model was considered and ruled out: OpenRouter allows 1,000 free requests a day,
+  ≈150 companies (`140-…`). The sweep waits on Tero, on MAS's pre-scrape gates (their task-438)
+  and on his rule that it runs jointly with us. **Its numbers decide items 1–2, the egress question
+  and 2027 sizing.** For us: if anything is to be deployed (item 1), ship it days *before* the
+  sweep, in a quiet period, because a rebuild changes Chrome (FINDINGS "Google Chrome is a second
+  upstream"). Leave the autoscaler as it is: over days it drains through MAS's pauses, where a fixed
+  fleet would bill. Expect ≈$110–160 of render per 27,000 companies at a dense shape, up to ≈3× if
+  MAS runs a trickle (`139-…`; AZURE_OPERATIONS §4.5).
 - **Production is `0.9.5-http-as-asked` on `crawl4ai-service-se` (Sweden Central)**, by digest,
   Google Chrome 157. It's v0.9.5 plus one Chrome `--disable-features` switch carrying two features
   (`HttpsUpgrades`, `HttpsFirstBalancedModeAutoEnable`), from 2026-11-04 (AITOSOFT_CHANGES, the two
@@ -133,4 +134,4 @@ built. **2026-12-09:** MAS's `task-684` trial of a cheaper, slower brain (`133-�
 render cost for it is read in the `optimization-experiments.md` ledger. Owed: the readout of its run r2
 (overnight to 12-10, from MAS's end time), then the sweep's readouts. Their client never retries a
 504, so relabelling our fetch-budget 500 to 504 is held at their request (`137-…`; FINDINGS §Failure
-taxonomy). The thread is at `139-…`.
+taxonomy). The thread is at `140-…`.
